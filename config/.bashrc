@@ -16,7 +16,7 @@ export PATH="$HOME/go/bin:$PATH"
 
 export EDITOR='nvim'
 export VISUAL='nvim'
-
+export TERM='xterm-256color'
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
 	yazi "$@" --cwd-file="$tmp"
