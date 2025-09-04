@@ -1,6 +1,6 @@
 FROM fedora:latest
 
-RUN sudo dnf install -y git golang lua nvim tmux
+RUN yes | sudo dnf install -y git sqlite golang lua nvim tmux
 
 RUN yes | sudo dnf copr enable lihaohong/yazi
 
