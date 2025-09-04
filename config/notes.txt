@@ -1,0 +1,6 @@
+this is a file to take some notes such as useful links
+
+
+Ongoing Project : FORUM 
+	-Problem when starting fresh the client. Errors... a bunch of them.
+	-Not yet realized how and when to refresh cookies and sessions.
