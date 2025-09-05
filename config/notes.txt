@@ -4,3 +4,17 @@ this is a file to take some notes such as useful links
 Ongoing Project : FORUM 
 	-Problem when starting fresh the client. Errors... a bunch of them.
 	-Not yet realized how and when to refresh cookies and sessions.
+
+
+so the session is started and it has an expiration date and time.
+
+the cookie is also created at the same time. 
+
+session expires. Cookie does not.
+
+
+If a request is sent with a cookie and the session has already expired, then the session must be refreshed.
+
+At the moment the cookie is killed with logout, the session must be terminated.
+
+So if there is no logout, then the cookie will be up and running and will actually be expired after a prolonged period of time.
