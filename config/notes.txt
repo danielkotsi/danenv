@@ -10,11 +10,16 @@ so the session is started and it has an expiration date and time.
 
 the cookie is also created at the same time. 
 
-session expires. Cookie does not.
+session expires. Cookie is non persistent (you can do that without explicitily declaring the expiration time) and will me deleted when the browser is closed.
 
 
-If a request is sent with a cookie and the session has already expired, then the session must be refreshed.
+If a request is sent with a cookie and the session has already expired, then the session must be refreshed and a new cookie will be created and set.
 
 At the moment the cookie is killed with logout, the session must be terminated.
 
-So if there is no logout, then the cookie will be up and running and will actually be expired after a prolonged period of time.
+So if there is no logout, then the cookie will be deleted when the browser is closed.
+
+Useful links:
+
+-For session management:
+https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#Session_ID_Generation_and_Verification:_Permissive_and_Strict_Session_Management
