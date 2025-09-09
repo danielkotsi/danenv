@@ -6,18 +6,14 @@ Ongoing Project : FORUM
 	-Not yet realized how and when to refresh cookies and sessions.
 
 
-so the session is started and it has an expiration date and time.
+Cookie and session are created at the same time with a defined expiration date.
+After some time the cookie expires and the user is no longer logged in. He is therefore a guest and this is passed via the context to the handlers.
 
-the cookie is also created at the same time. 
+To do :
+Now that the cookie management is set. The handlers must handle each request differently based on whether the client is a user or a guest. And later on if he is a moderator.
 
-session expires. Cookie is non persistent (you can do that without explicitily declaring the expiration time) and will me deleted when the browser is closed.
 
 
-If a request is sent with a cookie and the session has already expired, then the session must be refreshed and a new cookie will be created and set.
-
-At the moment the cookie is killed with logout, the session must be terminated.
-
-So if there is no logout, then the cookie will be deleted when the browser is closed.
 
 Useful links:
 
