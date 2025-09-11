@@ -19,3 +19,10 @@ Useful links:
 
 -For session management:
 https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#Session_ID_Generation_and_Verification:_Permissive_and_Strict_Session_Management
+
+-For TLS ans https:
+https://medium.com/@harsha.senarath/how-to-implement-tls-ft-golang-40b380aae288
+
+
+Idea for cookies:
+-to refresh the cookie before session expiration so that the user is not logged out if still using the website.
