@@ -26,3 +26,18 @@ https://medium.com/@harsha.senarath/how-to-implement-tls-ft-golang-40b380aae288
 
 Idea for cookies:
 -to refresh the cookie before session expiration so that the user is not logged out if still using the website.
+
+
+snippet for code :
+
+	//here we are going to check whether the session is about to end in order to refresh the token
+	isending := session.Expiration.After(time.Now())                      //must return true if session active
+	isending = time.Now().Add(15 * time.Minute).After(session.Expiration) //must return true if session ends within 15 minutes
+
+	if isending {
+		fmt.Println("session is ending")
+		//now we have to refresh the session and the cookie (prolong it to another hour)
+		cookie.MaxAge = -1
+	} else {
+		fmt.Println("session is not ending")
+	}
