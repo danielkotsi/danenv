@@ -6,6 +6,9 @@ ln -s $HOME/config/.bashrc $HOME/.bashrc
 
 ln -s $HOME/config/.tmux.conf $HOME/.tmux.conf
 
+mkdir Projects
+
+cd Projects
 
 
 
