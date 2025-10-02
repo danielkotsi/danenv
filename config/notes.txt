@@ -41,3 +41,10 @@ snippet for code :
 	} else {
 		fmt.Println("session is not ending")
 	}
+
+
+
+
+so the migrations of stamatis work.
+this is an example of a select statement for different categories.
+select distinct newposts.* from newposts join post_categories on newposts.id==post_categories.post_id join categories on category_id==categories.id where name=='TECH'or name=='politics';
