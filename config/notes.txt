@@ -1,50 +1,172 @@
 this is a file to take some notes such as useful links
 
 
-Ongoing Project : FORUM 
-	-Problem when starting fresh the client. Errors... a bunch of them.
-	-Not yet realized how and when to refresh cookies and sessions.
+🇬🇷 Αναλυτική Μετάφραση JSON Fields σε Ελληνικά
+======================================
+1. Root invoice object
+======================================
+invoice
 
+Τιμολόγιο
+Το κύριο αντικείμενο που περιέχει όλες τις πληροφορίες του παραστατικού.
 
-Cookie and session are created at the same time with a defined expiration date.
-After some time the cookie expires and the user is no longer logged in. He is therefore a guest and this is passed via the context to the handlers.
+======================================
+2. issuer (Εκδότης / Πωλητής)
+======================================
+issuer
 
-To do :
-Now that the cookie management is set. The handlers must handle each request differently based on whether the client is a user or a guest. And later on if he is a moderator.
+Εκδότης (Πωλητής / Επιχείρηση που εκδίδει)
 
+vatNumber
 
+ΑΦΜ Εκδότη
 
+country
 
-Useful links:
+Χώρα Εκδότη (π.χ. GR)
 
--For session management:
-https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#Session_ID_Generation_and_Verification:_Permissive_and_Strict_Session_Management
+branch
 
--For TLS ans https:
-https://medium.com/@harsha.senarath/how-to-implement-tls-ft-golang-40b380aae288
+Κωδικός Υποκαταστήματος στο Μητρώο
+Συνήθως 0 για την κεντρική έδρα.
 
+entityType
 
-Idea for cookies:
--to refresh the cookie before session expiration so that the user is not logged out if still using the website.
+Τύπος Οντότητας
+1 = επιχείρηση.
 
+name
 
-snippet for code :
+Επωνυμία Εκδότη
 
-	//here we are going to check whether the session is about to end in order to refresh the token
-	isending := session.Expiration.After(time.Now())                      //must return true if session active
-	isending = time.Now().Add(15 * time.Minute).After(session.Expiration) //must return true if session ends within 15 minutes
+address
 
-	if isending {
-		fmt.Println("session is ending")
-		//now we have to refresh the session and the cookie (prolong it to another hour)
-		cookie.MaxAge = -1
-	} else {
-		fmt.Println("session is not ending")
-	}
+Διεύθυνση Εκδότη
 
+Inside address:
 
+Field	Greek Meaning
+street	Οδός
+number	Αριθμός
+postalCode	Ταχυδρομικός Κώδικας
+city	Πόλη
+======================================
+3. counterpart (Λήπτης / Αγοραστής)
+======================================
+counterpart
 
+Λήπτης (Πελάτης / Αγοραστής)
 
-so the migrations of stamatis work.
-this is an example of a select statement for different categories.
-select distinct newposts.* from newposts join post_categories on newposts.id==post_categories.post_id join categories on category_id==categories.id where name=='TECH'or name=='politics';
+Same fields as issuer:
+
+Field	Meaning
+vatNumber	ΑΦΜ Λήπτη
+country	Χώρα
+entityType	Τύπος Οντότητας
+name	Επωνυμία Λήπτη
+address	Διεύθυνση
+======================================
+4. invoiceHeader (Επικεφαλίδα)
+======================================
+invoiceHeader
+
+Επικεφαλίδα Παραστατικού
+
+Field	Greek Meaning	Explanation
+series	Σειρά	Π.χ. "Α", "Β", "ΤΙΜ"
+aa	Αριθμός Παραστατικού (ΑΑ)	Αύξων αριθμός
+issueDate	Ημερομηνία Έκδοσης	Μορφή: YYYY-MM-DD
+invoiceType	Τύπος Παραστατικού	π.χ. 1.1, 1.2, 2.1
+======================================
+5. paymentMethods (Τρόποι Πληρωμής)
+======================================
+paymentMethods
+
+Τρόποι πληρωμής μέσω του παραστατικού
+
+Inside each payment method:
+
+type
+
+Τύπος Πληρωμής
+
+Τιμές:
+
+1 = Μετρητά
+
+2 = Τραπεζική μεταφορά
+
+3 = Κάρτα (Credit/Debit)
+
+4 = POS (με TID)
+
+amount
+
+Ποσό πληρωμής
+
+tid
+
+TID POS μηχανήματος (προαιρετικό)
+
+======================================
+6. invoiceDetails (Γραμμές Παραστατικού)
+======================================
+invoiceDetails
+
+Γραμμές Τιμολογίου (π.χ. προϊόντα/υπηρεσίες)
+
+Inside each row:
+
+Field	Greek Meaning	Explanation
+lineNumber	Αριθμός Γραμμής	Ξεκινά από 1
+recType	Είδος Γραμμής	Συνήθως 3 (κανονική γραμμή)
+quantity	Ποσότητα	
+unitPrice	Τιμή Μονάδας	
+netValue	Καθαρή Αξία	quantity × unitPrice
+vatCategory	Κατηγορία ΦΠΑ	1,2,3,… ανάλογα τον συντελεστή
+vatAmount	Ποσό ΦΠΑ	
+======================================
+7. invoiceSummary (Περίληψη)
+======================================
+invoiceSummary
+
+Περίληψη συνόλων του παραστατικού
+
+Field	Greek Meaning
+totalNetValue	Συνολική Καθαρή Αξία
+totalVatAmount	Συνολικό Ποσό ΦΠΑ
+totalWithVat	Σύνολο με ΦΠΑ
+======================================
+8. incomeClassification (Χαρακτηρισμός Εσόδων E3)
+======================================
+incomeClassification
+
+Χαρακτηρισμός των Εσόδων (E3) στη μυDATA
+
+Inside each classification:
+
+Field	Greek Meaning	Explanation
+classificationType	Τύπος Χαρακτηρισμού E3	π.χ. E3_106
+classificationCategory	Κατηγορία Εσόδων	π.χ. category1_3
+amount	Ποσό	Συνήθως η καθαρή αξία της γραμμής
+📌 BONUS — TL;DR Cheat Sheet
+
+For quick understanding:
+
+JSON Field	Greek
+issuer	Εκδότης
+counterpart	Λήπτης
+invoiceHeader	Επικεφαλίδα
+series	Σειρά
+aa	Αύξων Αριθμός
+issueDate	Ημερομηνία Έκδοσης
+invoiceType	Τύπος Παραστατικού
+invoiceDetails	Γραμμές Παραστατικού
+lineNumber	Α/Α Γραμμής
+recType	Τύπος Γραμμής
+netValue	Καθαρή Αξία
+vatAmount	Ποσό ΦΠΑ
+invoiceSummary	Περίληψη Παραστατικού
+totalNetValue	Σύνολο Καθαρής Αξίας
+totalWithVat	Σύνολο με ΦΠΑ
+incomeClassification	Χαρακτηρισμός Εσόδων
