@@ -26,6 +26,7 @@ function y() {
 }
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
+PS1='\[\e[32m\]\u@\h \[\e[34m\]\w \[\e[0m\]\$ '
 
 # User specific aliases and functions
 if [ -d ~/.bashrc.d ]; then
