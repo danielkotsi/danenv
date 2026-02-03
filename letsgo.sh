@@ -2,9 +2,9 @@
 
 echo hello
 
-podman build -f ./Containerfile -t daniel
+docker build -f ./Containerfile -t daniel .
 
-podman run -it \
+docker run -it \
 	--network=host \
 	--security-opt label=disable \
        	--volume=$HOME/danenv/config:/root/config:rw \
@@ -12,4 +12,4 @@ podman run -it \
        	--volume=$HOME/danenv/config/yazi:/root/.config/yazi:rw \
        	--volume=$HOME/danenv/config/tmux:/root/.tmux:rw \
        	--volume=$HOME/danenv/pdf:/root/Projects/pdf:rw \
-       	daniel
+       	daniel 
