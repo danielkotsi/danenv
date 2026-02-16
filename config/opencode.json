@@ -1,0 +1,40 @@
+{
+"$schema": "https://opencode.ai/config.json",
+  "permission":{
+    "*":"ask",
+  },
+ "tui": {
+      "description": "TUI specific settings",
+      "type": "object",
+      "properties": {
+        "scroll_speed": {
+          "description": "TUI scroll speed",
+          "type": "number",
+          "minimum": 0.001
+        },
+        "scroll_acceleration": {
+          "description": "Scroll acceleration settings",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable scroll acceleration",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        },
+        "diff_style": {
+          "description": "Control diff rendering style: 'auto' adapts to terminal width, 'stacked' always shows single column",
+          "type": "string",
+          "enum": [
+            "auto",
+            "stacked"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+}

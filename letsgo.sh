@@ -11,5 +11,6 @@ docker run -it \
        	--volume=$HOME/danenv/config/nvim:/root/.config/nvim:rw \
        	--volume=$HOME/danenv/config/yazi:/root/.config/yazi:rw \
        	--volume=$HOME/danenv/config/tmux:/root/.tmux:rw \
+       	--volume=$HOME/danenv/config/opencode.json:/root/.config/opencode/opencode.json:rw \
        	--volume=$HOME/danenv/pdf:/root/Projects/pdf:rw \
        	daniel 
