@@ -3,6 +3,13 @@
   "permission":{
     "*":"ask",
   },
+    "keybinds":{
+    "messages_half_page_up":"ctrl+u",
+    "messages_half_page_down":"ctrl+d",
+    "messages_line_down":"ctrl+down",
+    "messages_line_up":"ctrl+up",
+    "app_exit":"ctrl+q",
+    },
  "tui": {
       "description": "TUI specific settings",
       "type": "object",
