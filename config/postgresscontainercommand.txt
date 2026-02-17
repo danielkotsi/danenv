@@ -1,1 +1,2 @@
 docker run -d --name pg -e POSTGRES_USER=daniel -e POSTGRES_PASSWORD=thisisthepassword -e POSTGRES_DB=testdb -p 5432:5432 -v pg-test:/var/lib/postgresql/data postgres:15
+docker run -d  --name redis -p 6379:6379 -d redis:7-alpine --requirepass thisisthepassword
