@@ -4,12 +4,16 @@
     "*":"ask",
   },
     "keybinds":{
+    "command_list":"<leader>p",
     "messages_half_page_up":"ctrl+u",
     "messages_half_page_down":"ctrl+d",
     "messages_line_down":"ctrl+down",
     "messages_line_up":"ctrl+up",
+    "messages_previous": "ctrl+p",
+    "messages_next": "ctrl+n",
     "app_exit":"ctrl+q",
     },
+"username": "fire-Coder",
  "tui": {
       "description": "TUI specific settings",
       "type": "object",
