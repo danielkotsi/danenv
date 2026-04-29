@@ -2,9 +2,9 @@
 
 echo hello
 
-docker build -f ./Containerfile -t daniel .
+podman build -f ./Containerfile -t daniel 
 
-docker run -it \
+podman run -it \
 	--network=host \
 	--security-opt label=disable \
        	--volume=$HOME/danenv/config:/root/config:rw \
