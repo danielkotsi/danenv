@@ -1,0 +1,2 @@
+this is the command to create the certs with openssl
+openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout certs/localhost+2-key.pem -out certs/localhost+2.pem -days 825 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
