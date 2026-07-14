@@ -2,7 +2,6 @@
 
 echo hello
 
-podman build -f ./Containerfile -t daniel 
 
 podman run -it \
 	--network=host \
@@ -15,4 +14,4 @@ podman run -it \
        	--volume=$HOME/danenv/config/opencode.json:/root/.config/opencode/opencode.json:rw \
        	--volume=$HOME/danenv/config/AGENTS.md:/root/.config/opencode/AGENTS.md:rw \
        	--volume=$HOME/danenv/pdf:/root/Projects/pdf:rw \
-       	daniel 
+	docker.io/danielkotsi/danenvbase:latest
