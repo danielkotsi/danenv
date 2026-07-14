@@ -5,9 +5,9 @@ A self-contained Fedora-based container environment with Neovim, tmux, yazi, ope
 ## Quick start
 
 ```bash
-git clone <your-dotfiles-repo> ~/danenv
+git clone https://github.com/danielkotsi/danenv.git
 cd ~/danenv
-./run.sh
+./letsgo.sh
 ```
 
 ## What's inside
@@ -36,13 +36,6 @@ cd ~/danenv
 | `~/danenv/config/AGENTS.md` | `/root/.config/opencode/AGENTS.md` | opencode agents config |
 | `~/danenv/pdf/` | `/root/Projects/pdf/` | Project directory (example) |
 
-## Build & run
-
-```bash
-podman build -t docker.io/danielkotsi/danenvbase:latest .
-podman push docker.io/danielkotsi/danenvbase:latest   # optional
-./run.sh
-```
 
 The entrypoint at `/root/config/entrypoint.sh` runs on container start. Edit it on your host at `~/danenv/config/entrypoint.sh` to set up your shell, environment variables, or startup programs.
 
